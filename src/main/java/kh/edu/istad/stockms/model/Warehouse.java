@@ -1,0 +1,37 @@
+package kh.edu.istad.stockms.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.validator.constraints.UUID;
+
+import java.time.Instant;
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table
+
+public class Warehouse {
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID id;
+    @Column( nullable = false, unique = true, length = 100)
+
+    private String name;
+    @Column(nullable = false, length = 150 )
+    private String locationAddress;
+    @Column(length = 150)
+    private String locationMap;
+    @Column(nullable = false)
+    private Instant createAt;
+    private Instant updateAt;
+
+    @OneToMany(mappedBy = "warehouse ")
+    private List<Inventory> inventoryList;
+
+
+}
